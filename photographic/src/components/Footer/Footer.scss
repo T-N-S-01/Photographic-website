@@ -1,0 +1,462 @@
+@use "../../App.scss" as *;
+
+.footer {
+  position: relative;
+  margin-top: 100px;
+  
+  // Main Footer Styles
+  .footer-main {
+    // background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 80px 0 40px;
+    position: relative;
+    overflow: hidden;
+    
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('../../assets/images/footer.jpg') center/cover;
+      opacity: 1;
+      mix-blend-mode: overlay;
+    }
+  }
+
+  // Glassy Cards
+  .footer-card {
+    @include glass-effect(15px);
+    border-radius: 20px;
+    padding: 30px;
+    height: 100%;
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+    
+    &:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+    
+    .footer-card-header {
+      margin-bottom: 25px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      
+      .studio-logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        
+        .logo-icon {
+          font-size: 2rem;
+        }
+        
+        .logo-text {
+          font-size: 1.5rem;
+          font-weight: 700;
+          background: linear-gradient(45deg, #fff, #f8f9fa);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          background-clip: text;
+        }
+      }
+      
+      .card-title {
+        color: white;
+        font-size: 1.3rem;
+        font-weight: 600;
+        margin: 0;
+        position: relative;
+        
+        &::after {
+          content: '';
+          position: absolute;
+          bottom: -10px;
+          left: 0;
+          width: 40px;
+          height: 3px;
+          background: linear-gradient(90deg, $primary-color, $secondary-color);
+          border-radius: 2px;
+        }
+      }
+    }
+    
+    .footer-card-body {
+      .studio-description {
+        color: rgba(255, 255, 255, 0.8);
+        line-height: 1.6;
+        margin-bottom: 20px;
+        font-size: 0.95rem;
+      }
+      
+      .contact-info {
+        .contact-item {
+          display: flex;
+          align-items: flex-start;
+          gap: 12px;
+          margin-bottom: 12px;
+          
+          &:last-child {
+            margin-bottom: 0;
+          }
+          
+          .contact-icon {
+            font-size: 1rem;
+            color: $secondary-color;
+            flex-shrink: 0;
+          }
+          
+          .contact-text {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+            line-height: 1.4;
+          }
+        }
+      }
+      
+      .footer-links {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        
+        li {
+          margin-bottom: 12px;
+          
+          &:last-child {
+            margin-bottom: 0;
+          }
+        }
+        
+        .footer-link {
+          color: rgba(255, 255, 255, 0.8);
+          text-decoration: none;
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          transition: all 0.3s ease;
+          font-size: 0.95rem;
+          
+          &:hover {
+            color: white;
+            transform: translateX(5px);
+            
+            .link-icon {
+              color: $secondary-color;
+            }
+          }
+          
+          .link-icon {
+            font-size: 0.8rem;
+            color: $primary-color;
+            transition: all 0.3s ease;
+          }
+        }
+      }
+      
+      .newsletter-text {
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 0.9rem;
+        margin-bottom: 20px;
+        line-height: 1.5;
+      }
+      
+      .newsletter-form {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-bottom: 30px;
+        
+        .newsletter-input {
+          @include glass-effect(5px);
+          border: 1px solid rgba(255, 255, 255, 0.2);
+          border-radius: 10px;
+          padding: 12px 15px;
+          color: white;
+          font-size: 0.9rem;
+          transition: all 0.3s ease;
+          
+          &::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+          }
+          
+          &:focus {
+            outline: none;
+            border-color: rgba(255, 255, 255, 0.4);
+            box-shadow: 0 0 0 2px rgba($primary-color, 0.3);
+          }
+        }
+        
+        .newsletter-btn {
+          @include glass-effect();
+          background: linear-gradient(45deg, $primary-color, $secondary-color);
+          color: white;
+          border: none;
+          border-radius: 10px;
+          padding: 12px 20px;
+          font-weight: 600;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 10px;
+          cursor: pointer;
+          transition: all 0.3s ease;
+          
+          &:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            
+            .btn-icon {
+              transform: scale(1.1);
+            }
+          }
+          
+          .btn-icon {
+            font-size: 1rem;
+            transition: transform 0.3s ease;
+          }
+        }
+      }
+      
+      .social-section {
+        .social-title {
+          color: rgba(255, 255, 255, 0.9);
+          font-size: 1rem;
+          margin-bottom: 15px;
+          font-weight: 600;
+        }
+        
+        .social-links {
+          display: flex;
+          gap: 12px;
+          
+          .social-link {
+            @include glass-effect(10px);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            position: relative;
+            transition: all 0.3s ease;
+            
+            &:hover {
+              transform: translateY(-3px) scale(1.1);
+              background: rgba(255, 255, 255, 0.2);
+              
+              .social-tooltip {
+                opacity: 1;
+                visibility: visible;
+                transform: translateY(0);
+              }
+            }
+            
+            .social-icon {
+              font-size: 1.2rem;
+            }
+            
+            .social-tooltip {
+              position: absolute;
+              bottom: calc(100% + 10px);
+              left: 50%;
+              transform: translateX(-50%) translateY(10px);
+              background: rgba(0, 0, 0, 0.8);
+              color: white;
+              padding: 5px 10px;
+              border-radius: 5px;
+              font-size: 0.8rem;
+              white-space: nowrap;
+              opacity: 0;
+              visibility: hidden;
+              transition: all 0.3s ease;
+              
+              &::after {
+                content: '';
+                position: absolute;
+                top: 100%;
+                left: 50%;
+                transform: translateX(-50%);
+                border: 5px solid transparent;
+                border-top-color: rgba(0, 0, 0, 0.8);
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  // Footer Bottom
+  .footer-bottom {
+    background: rgba(0, 0, 0, 0.8);
+    padding: 20px 0;
+    backdrop-filter: blur(10px);
+    
+    .footer-bottom-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      
+      .copyright {
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 0.9rem;
+      }
+      
+      .footer-bottom-links {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        
+        .bottom-link {
+          color: rgba(255, 255, 255, 0.7);
+          text-decoration: none;
+          font-size: 0.9rem;
+          transition: color 0.3s ease;
+          
+          &:hover {
+            color: white;
+          }
+        }
+        
+        .separator {
+          color: rgba(255, 255, 255, 0.4);
+        }
+      }
+    }
+  }
+
+  // Footer Back to Top Button
+  .footer-back-to-top {
+    @include glass-effect(10px);
+    position: absolute;
+    top: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: $primary-color;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 10;
+    
+    &:hover {
+      transform: translateX(-50%) translateY(-5px);
+      background: rgba($primary-color, 0.3);
+      
+      .back-text {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .arrow-icon {
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+    
+    .back-text {
+      position: absolute;
+      bottom: -25px;
+      font-size: 0.7rem;
+      white-space: nowrap;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.3s ease;
+    }
+  }
+
+  // Responsive Styles
+  @media (max-width: 992px) {
+    .footer-main {
+      padding: 60px 0 30px;
+    }
+    
+    .footer-card {
+      margin-bottom: 30px;
+      
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+    
+    .footer-bottom-content {
+      flex-direction: column;
+      gap: 15px;
+      text-align: center;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .footer-main {
+      padding: 40px 0 20px;
+    }
+    
+    .footer-card {
+      padding: 20px;
+    }
+    
+    .newsletter-form {
+      flex-direction: column;
+    }
+    
+    .social-links {
+      justify-content: center;
+    }
+    
+    .footer-back-to-top {
+      width: 45px;
+      height: 45px;
+      top: -20px;
+    }
+  }
+
+  @media (max-width: 576px) {
+    .footer-card-header {
+      .card-title {
+        font-size: 1.2rem;
+      }
+    }
+    
+    .social-links {
+      flex-wrap: wrap;
+      justify-content: flex-start;
+    }
+  }
+}
+
+// Animation for footer cards
+@keyframes cardFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.footer-card {
+  animation: cardFloat 6s ease-in-out infinite;
+  
+  &:nth-child(2) {
+    animation-delay: 1s;
+  }
+  
+  &:nth-child(3) {
+    animation-delay: 2s;
+  }
+  
+  &:nth-child(4) {
+    animation-delay: 3s;
+  }
+}

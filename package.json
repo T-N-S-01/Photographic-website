@@ -1,0 +1,11 @@
+{
+  "name": "photograpy",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix photographic run dev",
+    "dev:photographic": "npm --prefix photographic run dev",
+    "dev:studio": "npm --prefix photographic-studio run dev",
+    "install:photographic": "npm --prefix photographic install",
+    "install:studio": "npm --prefix photographic-studio install"
+  }
+}

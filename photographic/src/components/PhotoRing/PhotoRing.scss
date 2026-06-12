@@ -1,0 +1,172 @@
+@use "../../App.scss" as *;
+
+.photo-ring-container {
+  --ring-size: clamp(720px, 92vw, 1200px);
+  --ring-photo-size: clamp(260px, 30vw, 460px);
+  --ring-depth: calc((var(--ring-size) - var(--ring-photo-size)) / 2);
+
+  padding: 0;
+  text-align: center;
+  color: $text-dark;
+  overflow-x: clip;
+
+  .ring-content {
+    margin-bottom: 0px;
+    
+    .ring-title {
+      margin-bottom: 0rem;
+    }
+    
+    .ring-subtitle {
+      font-size: 1.2rem;
+      opacity: 1;
+      max-width: 820px;
+      margin-left: auto;
+      margin-right: auto;
+      padding: 0 0px;
+    }
+  }
+
+  .photo-ring-wrapper {
+    position: relative;
+    width: var(--ring-size);
+    height: var(--ring-size);
+    margin: 0 auto;
+    
+    @media (max-width: 1200px) {
+      --ring-size: 92vw;
+      --ring-photo-size: 30vw;
+    }
+
+    @media (max-width: 968px) {
+      --ring-size: 80vw;
+      --ring-photo-size: 32vw;
+    }
+
+    @media (max-width: 768px) {
+      --ring-size: 90vw;
+      --ring-photo-size: 44vw;
+    }
+
+    @media (max-width: 280px) {
+      --ring-size: 98vw;
+      --ring-photo-size: 62vw;
+    }
+  }
+
+  .photo-ring {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transform: perspective(1000px) rotateX(-16deg) rotateY(0deg);
+    animation: autoRun 20s linear infinite;
+    will-change: transform;
+    
+    .ring-item {
+      position: absolute;
+      inset: 0;
+      transform-style: preserve-3d;
+      transform:
+        rotateY(calc((var(--position) - 1) * (360deg / var(--quantity))))
+        translateZ(var(--ring-depth));
+      display: grid;
+      place-items: center;
+      
+      .ring-photo {
+        width: var(--ring-photo-size);
+        height: var(--ring-photo-size);
+        border-radius: 14px;
+        overflow: hidden;
+
+        box-shadow: 0 14px 38px rgba(0, 0, 0, 0.22);
+        transition: all 0.3s ease;
+        
+        &:hover {
+          transform: scale(1.1);
+          box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+        
+        img {
+          width: 100%;
+          height: 100%;
+          max-width: 100%;
+          max-height: 100%;
+          object-fit: cover;
+          object-position: center;
+          display: block;
+          transform: translateZ(0);
+          border-radius: 14px;
+        }
+      }
+    }
+  }
+
+  .ring-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 200px;
+    height: 200px;
+    background: $glass-bg;
+    backdrop-filter: blur(20px);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    
+    @media (max-width: 768px) {
+      width: 120px;
+      height: 120px;
+    }
+    
+    .center-content {
+      text-align: center;
+      color: $text-dark;
+      
+      .center-icon {
+        font-size: 3rem;
+        display: block;
+        margin-bottom: 10px;
+        
+        @media (max-width: 768px) {
+          font-size: 2rem;
+        }
+      }
+      
+      h3 {
+        font-size: 1.2rem;
+        margin: 0;
+        
+        @media (max-width: 768px) {
+          font-size: 1rem;
+        }
+      }
+      
+      p {
+        font-size: 0.9rem;
+        opacity: 0.8;
+        margin: 5px 0 0;
+      }
+    }
+  }
+}
+
+@keyframes autoRun {
+  from {
+    transform: perspective(1000px) rotateX(-16deg) rotateY(0deg);
+  }
+  to {
+    transform: perspective(1000px) rotateX(-16deg) rotateY(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-ring-container {
+    .photo-ring {
+      animation: none;
+    }
+  }
+}

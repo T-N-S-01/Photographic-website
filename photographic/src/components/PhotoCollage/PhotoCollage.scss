@@ -1,0 +1,223 @@
+@use "../../App.scss" as *;
+
+.photo-collage {
+  --collage-radius: 22px;
+  perspective: 1200px;
+
+  .collage-grid {
+    column-count: 3;
+    column-gap: clamp(16px, 2.2vw, 24px);
+    margin-bottom: 40px;
+
+    @media (max-width: 1199px) {
+      column-count: 2;
+    }
+
+    @media (max-width: 768px) {
+      column-count: 1;
+    }
+  }
+
+  .collage-item {
+    appearance: none;
+    border: none;
+    padding: 0;
+    background: transparent;
+    text-align: left;
+
+    display: inline-block;
+    width: 100%;
+    position: relative;
+    border-radius: var(--collage-radius);
+    overflow: hidden;
+    cursor: pointer;
+    break-inside: avoid;
+    margin: 0 0 clamp(16px, 2.2vw, 24px);
+
+    transform-style: preserve-3d;
+    transform: translateZ(0);
+    will-change: transform;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    box-shadow: 0 16px 50px rgba(0, 0, 0, 0.12);
+
+    aspect-ratio: 4 / 3;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      opacity: 0.9;
+      z-index: 1;
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      z-index: 3;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.2) 0%,
+        rgba(255, 255, 255, 0.06) 28%,
+        rgba(255, 255, 255, 0) 55%
+      );
+      mix-blend-mode: screen;
+      opacity: 0.75;
+      transition: opacity 0.25s ease;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        z-index: 2;
+        box-shadow: 0 26px 76px rgba(0, 0, 0, 0.2);
+        transform: rotateX(7deg) rotateY(-7deg) translateY(-8px);
+
+        &::after {
+          opacity: 1;
+        }
+
+        img {
+          filter: saturate(1.02) contrast(1.06) brightness(1.02);
+        }
+      }
+    }
+
+    &:focus-visible {
+      outline: none;
+      z-index: 2;
+      box-shadow: 0 26px 76px rgba(0, 0, 0, 0.2);
+      transform: rotateX(7deg) rotateY(-7deg) translateY(-8px);
+
+      &::before {
+        border-color: rgba($secondary-color, 0.65);
+      }
+    }
+
+    .image-container {
+      display: block;
+      width: 100%;
+      height: 100%;
+      position: relative;
+      z-index: 0;
+      transform-style: preserve-3d;
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: translateZ(18px) scale(1.01);
+      filter: saturate(0.95) contrast(1.05) brightness(0.98);
+      transition: filter 0.25s ease;
+    }
+
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(90% 70% at 30% 20%, rgba($secondary-color, 0.18), rgba($secondary-color, 0) 60%),
+        linear-gradient(
+          to top,
+          rgba($primary-color, 0.82) 0%,
+          rgba($primary-color, 0.38) 52%,
+          rgba($primary-color, 0) 100%
+        );
+      display: flex;
+      align-items: flex-end;
+      padding: 28px;
+      z-index: 2;
+      transform: translateZ(28px);
+    }
+
+    .photo-info {
+      color: $text-light;
+    }
+
+    .category {
+      display: inline-block;
+      padding: 5px 15px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 999px;
+      color: white;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+    }
+
+    .title {
+      display: block;
+      color: white;
+      font-size: clamp(1.2rem, 1.4vw + 0.7rem, 1.6rem);
+      margin: 0;
+      line-height: 1.15;
+      text-shadow: 0 10px 35px rgba(0, 0, 0, 0.3);
+    }
+
+    .desc {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-top: 8px;
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 0.95rem;
+      line-height: 1.35;
+      text-shadow: 0 10px 35px rgba(0, 0, 0, 0.3);
+    }
+  }
+
+  .collage-item {
+    &:nth-child(1) {
+      aspect-ratio: 16 / 9;
+    }
+    &:nth-child(2) {
+      aspect-ratio: 3 / 4;
+    }
+    &:nth-child(3) {
+      aspect-ratio: 1 / 1;
+    }
+    &:nth-child(4) {
+      aspect-ratio: 4 / 5;
+    }
+    &:nth-child(5) {
+      aspect-ratio: 5 / 3;
+    }
+    &:nth-child(6) {
+      aspect-ratio: 4 / 3;
+    }
+  }
+
+  .collage-controls {
+    text-align: center;
+
+    .btn-glass {
+      margin-top: 6px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .collage-item {
+      aspect-ratio: auto;
+      height: 300px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .collage-item,
+    .collage-item::after,
+    .collage-item img {
+      transition: none !important;
+    }
+
+    .collage-item {
+      transform: none !important;
+    }
+  }
+}
